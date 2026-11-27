@@ -1,0 +1,35 @@
+; Name: Sarah Hussein Mohamed
+; Student ID: 2025001449
+; Section: S 2
+; Question: Q3 - Count Even and Odd Numbers
+
+LDA 2500H
+MOV B, A
+
+LXI H, 2501H
+MVI C, 00H
+MVI D, 00H
+
+CHECK_ELEMENT:
+MOV A, M
+ANI 01H
+JNZ ODD_NUMBER
+
+INR C
+JMP NEXT_ELEMENT
+
+ODD_NUMBER:
+INR D
+
+NEXT_ELEMENT:
+INX H
+DCR B
+JNZ CHECK_ELEMENT
+
+MOV A, C
+STA 2600H
+
+MOV A, D
+STA 2601H
+
+HLT
